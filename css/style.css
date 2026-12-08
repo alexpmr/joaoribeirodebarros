@@ -310,3 +310,13 @@ strong{color:inherit}
   .topbar,.hero-rays,.map,.menu-btn{display:none}
   .dark,.sea,.contact,.telegram-wrap{background:#fff;color:#000}
 }
+
+/* ---------- seletor de idioma ---------- */
+.lang{display:flex;gap:.15rem;margin-left:auto;order:2}
+.topbar nav{order:3}
+.menu-btn{order:4}
+.lang a{font-family:var(--f-type);font-size:.78rem;color:var(--cream);text-decoration:none;padding:.15rem .35rem;border:1px solid transparent;opacity:.75}
+.lang a:hover{opacity:1;border-color:var(--brass);color:#fff}
+.lang a[aria-current]{opacity:1;background:var(--brass);color:var(--ink)}
+@media (min-width:901px){.topbar nav{order:1;margin-left:auto}.lang{margin-left:1rem;order:2}}
+@media (max-width:420px){.lang a{padding:.15rem .2rem;font-size:.72rem}.brand span{display:none}}
