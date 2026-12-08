@@ -10,9 +10,25 @@ Publicado em **https://www.joaoribeirodebarros.com.br**
 - `css/style.css` — visual inspirado em cartazes e documentos de aviação dos anos 1940
 - `js/main.js` — mapa interativo da rota, contagem para o centenário (28/04/2027), menu e animações
 - `img/` — favicon; as ilustrações do avião são SVG originais embutidos no HTML
-- `CNAME` — domínio para GitHub Pages
+- `.htaccess` — configuração do servidor: HTTPS com `www`, página 404, cache e bloqueio da pasta `.git`
+- `404.html` — página de erro
 
-Site estático, sem build: basta abrir `index.html` ou publicar via GitHub Pages (Settings → Pages → branch, pasta `/`).
+Site estático, sem build: basta abrir `index.html` no navegador.
+
+## Publicação (Hostinger)
+
+O Git da Hostinger acompanha o branch `main` e publica no `public_html` automaticamente. Tudo que entra no `main` (por exemplo, um pull request aprovado) vai ao ar em seguida.
+
+Configuração no hPanel (**Sites → Gerenciar → Avançado → Git**, uma vez só, com `public_html` vazio):
+
+| Campo | Valor |
+| --- | --- |
+| Repositório | `https://github.com/alexpmr/joaoribeirodebarros` |
+| Branch | `main` |
+| Diretório | `public_html` (em branco, se o campo for relativo a ele) |
+| Auto-deployment | ligado |
+
+O domínio `joaoribeirodebarros.com.br` precisa apontar para a Hostinger, e o SSL deve estar ativo no hPanel para o redirecionamento HTTPS funcionar.
 
 ## Contato
 
