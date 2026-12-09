@@ -15,6 +15,24 @@
     });
   }
 
+  /* ---------- textos por idioma ---------- */
+  var LANG = (document.documentElement.lang || "pt").slice(0, 2).toLowerCase();
+  var T = {
+    pt: { days: "dias", years: " anos da travessia", title: "Rota do Jahú", ocean: "OCEANO ATLÂNTICO", equator: "EQUADOR",
+          genova: "Gênova", praia: "Praia · Cabo Verde", noronha: "F. de Noronha", rio: "Rio de Janeiro", saopaulo: "São Paulo" },
+    en: { days: "days", years: " years since the crossing", title: "Route of the Jahú", ocean: "ATLANTIC OCEAN", equator: "EQUATOR",
+          genova: "Genoa", praia: "Praia · Cape Verde", noronha: "F. de Noronha", rio: "Rio de Janeiro", saopaulo: "São Paulo" },
+    es: { days: "días", years: " años de la travesía", title: "Ruta del Jahú", ocean: "OCÉANO ATLÁNTICO", equator: "ECUADOR",
+          genova: "Génova", praia: "Praia · Cabo Verde", noronha: "F. de Noronha", rio: "Río de Janeiro", saopaulo: "São Paulo" },
+    fr: { days: "jours", years: " ans depuis la traversée", title: "Route du Jahú", ocean: "OCÉAN ATLANTIQUE", equator: "ÉQUATEUR",
+          genova: "Gênes", praia: "Praia · Cap-Vert", noronha: "F. de Noronha", rio: "Rio de Janeiro", saopaulo: "São Paulo" },
+    it: { days: "giorni", years: " anni dalla traversata", title: "Rotta del Jahú", ocean: "OCEANO ATLANTICO", equator: "EQUATORE",
+          genova: "Genova", praia: "Praia · Capo Verde", noronha: "F. de Noronha", rio: "Rio de Janeiro", saopaulo: "São Paulo" },
+    de: { days: "Tage", years: " Jahre seit der Überquerung", title: "Route der Jahú", ocean: "ATLANTISCHER OZEAN", equator: "ÄQUATOR",
+          genova: "Genua", praia: "Praia · Kap Verde", noronha: "F. de Noronha", rio: "Rio de Janeiro", saopaulo: "São Paulo" }
+  };
+  var L = T[LANG] || T.pt;
+
   /* ---------- contagem para o centenário ---------- */
   var cent = document.getElementById("centenario");
   var count = document.getElementById("centCount");
@@ -23,13 +41,13 @@
     var ms = target - new Date();
     if (ms <= 0) {
       var years = new Date().getFullYear() - 1927;
-      count.textContent = years + " anos da travessia";
+      count.textContent = years + L.years;
       return;
     }
     var d = Math.floor(ms / 864e5);
     var h = Math.floor(ms / 36e5) % 24;
     var m = Math.floor(ms / 6e4) % 60;
-    count.textContent = d + " dias · " + h + " h · " + m + " min";
+    count.textContent = d + " " + L.days + " · " + h + " h · " + m + " min";
   }
   if (cent && count) { cent.hidden = false; tick(); setInterval(tick, 30000); }
 
@@ -48,18 +66,18 @@
   }
 
   var stops = [
-    { id: "genova", name: "Gênova", lat: 44.41, lon: 8.93, dx: -60, dy: 22 },
+    { id: "genova", name: L.genova, lat: 44.41, lon: 8.93, dx: -60, dy: 22 },
     { id: "alicante", name: "Alicante", lat: 38.35, lon: -0.48, dx: 12, dy: 20 },
     { id: "gibraltar", name: "Gibraltar", lat: 36.14, lon: -5.35, dx: -92, dy: 22 },
     { id: "laspalmas", name: "Las Palmas", lat: 28.1, lon: -15.41, dx: -104, dy: 5 },
-    { id: "praia", name: "Praia · Cabo Verde", lat: 14.93, lon: -23.51, dx: -70, dy: 28 },
-    { id: "noronha", name: "F. de Noronha", lat: -3.85, lon: -32.42, dx: 12, dy: -8 },
+    { id: "praia", name: L.praia, lat: 14.93, lon: -23.51, dx: -70, dy: 28 },
+    { id: "noronha", name: L.noronha, lat: -3.85, lon: -32.42, dx: 12, dy: -8 },
     { id: "natal", name: "Natal", lat: -5.79, lon: -35.2, dx: 12, dy: 6 },
     { id: "recife", name: "Recife", lat: -8.05, lon: -34.88, dx: 12, dy: 10 },
     { id: "salvador", name: "Salvador", lat: -12.97, lon: -38.5, dx: 12, dy: 6 },
-    { id: "rio", name: "Rio de Janeiro", lat: -22.9, lon: -43.2, dx: 12, dy: 6 },
+    { id: "rio", name: L.rio, lat: -22.9, lon: -43.2, dx: 12, dy: 6 },
     { id: "santos", name: "Santos", lat: -23.96, lon: -46.33, dx: 10, dy: 22 },
-    { id: "saopaulo", name: "São Paulo", lat: -23.7, lon: -46.72, dx: -88, dy: -6 }
+    { id: "saopaulo", name: L.saopaulo, lat: -23.7, lon: -46.72, dx: -88, dy: -6 }
   ];
 
   var iberiaEurope = [
@@ -96,16 +114,16 @@
     for (var lon = -60; lon <= 10; lon += 10) { var a = P(46, lon), b = P(-28, lon); el("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1] }, g); }
     for (var lat = 40; lat >= -20; lat -= 10) { var c = P(lat, -60), d = P(lat, 12); el("line", { x1: c[0], y1: c[1], x2: d[0], y2: d[1] }, g); }
     var eq = P(0, -60); el("line", { x1: 0, y1: eq[1], x2: 720, y2: eq[1], "stroke-dasharray": "10 6", style: "stroke:rgba(168,50,30,.4)" }, g);
-    var eqt = el("text", { x: 600, y: eq[1] - 6, class: "sea-label", style: "font-size:12px;letter-spacing:3px" }); eqt.textContent = "EQUADOR";
+    var eqt = el("text", { x: 600, y: eq[1] - 6, class: "sea-label", style: "font-size:12px;letter-spacing:3px" }); eqt.textContent = L.equator;
 
     [iberiaEurope, africa, southAmerica].concat(islands).forEach(function (poly) {
       el("polygon", { points: pts(poly), class: "land" });
     });
 
     var sl = el("text", { x: 120, y: 330, class: "sea-label", transform: "rotate(-58 120 330)" });
-    sl.textContent = "OCEANO ATLÂNTICO";
+    sl.textContent = L.ocean;
 
-    var t = el("text", { x: 24, y: 48, class: "map-title" }); t.textContent = "Rota do Jahú";
+    var t = el("text", { x: 24, y: 48, class: "map-title" }); t.textContent = L.title;
     var t2 = el("text", { x: 26, y: 72, class: "sea-label", style: "font-size:13px;letter-spacing:3px" }); t2.textContent = "1926 · 1927";
 
     // rosa dos ventos
