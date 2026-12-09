@@ -206,3 +206,15 @@
     revealEls.forEach(function (n) { n.classList.add("in"); });
   }
 })();
+
+/* ---------- "Este site": abre o bloco recolhido ao vir pelo menu ---------- */
+(function () {
+  var box = document.getElementById("este-site");
+  if (!box) return;
+  function openIfTarget() { if (location.hash === "#este-site") box.open = true; }
+  document.querySelectorAll('a[href="#este-site"]').forEach(function (a) {
+    a.addEventListener("click", function () { box.open = true; });
+  });
+  window.addEventListener("hashchange", openIfTarget);
+  openIfTarget();
+})();
