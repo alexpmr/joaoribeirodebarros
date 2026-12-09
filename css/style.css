@@ -352,3 +352,10 @@ strong{color:inherit}
   .topbar nav a{font-size:.82rem}
   .brand{font-size:1.1rem}
 }
+
+/* História deste site */
+.site-history{max-width:820px;margin:2.6rem auto 2.4rem;padding:1.6rem 1.8rem;background:var(--cream);border:1px solid rgba(42,33,22,.35);border-left:6px solid var(--red);box-shadow:0 8px 18px rgba(0,0,0,.15);transform:rotate(-.4deg)}
+.site-history h3{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.06em;color:var(--navy);margin:0 0 .8rem}
+.site-history p{margin:0 0 .8rem;line-height:1.6;overflow-wrap:anywhere}
+@media (max-width:560px){.site-history{padding:1.2rem 1.1rem;transform:none}}
+.site-history p:last-child{margin-bottom:0}
