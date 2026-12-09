@@ -13,3 +13,4 @@ Ao corrigir o texto em português, lembre de levar a mesma correção para as ci
 ## Ideias
 - [x] Fotografias históricas com licença verificada (Wikimedia Commons)
 - [ ] Mais fotos do acervo do Museu Municipal de Jaú, com autorização
+- [ ] Fotos antigas do arquivo da família (Alex), recebidas por Waldomiro de Oliveira: incluir com crédito quando chegarem
