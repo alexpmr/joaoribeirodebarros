@@ -6,7 +6,8 @@ Publicado em **https://www.joaoribeirodebarros.com.br**
 
 ## Estrutura
 
-- `index.html` — página única com todas as seções (aviador, Jahú, tripulação, travessia, telegrama, depois da glória, legado, fontes, contato)
+- `index.html` — página única em português com todas as seções (aviador, Jahú, tripulação, travessia, telegrama, depois da glória, legado, fontes, contato)
+- `en/`, `es/`, `fr/`, `it/`, `de/` — a mesma página em inglês, espanhol, francês, italiano e alemão
 - `css/style.css` — visual inspirado em cartazes e documentos de aviação dos anos 1940
 - `js/main.js` — mapa interativo da rota, contagem para o centenário (28/04/2027), menu e animações
 - `img/` — favicon; as ilustrações do avião são SVG originais embutidos no HTML

@@ -27,7 +27,7 @@
     fr: { days: "jours", years: " ans depuis la traversée", title: "Route du Jahú", ocean: "OCÉAN ATLANTIQUE", equator: "ÉQUATEUR",
           genova: "Gênes", praia: "Praia · Cap-Vert", noronha: "F. de Noronha", rio: "Rio de Janeiro", saopaulo: "São Paulo" },
     it: { days: "giorni", years: " anni dalla traversata", title: "Rotta del Jahú", ocean: "OCEANO ATLANTICO", equator: "EQUATORE",
-          genova: "Genova", praia: "Praia · Capo Verde", noronha: "F. de Noronha", rio: "Rio de Janeiro", saopaulo: "San Paolo" },
+          genova: "Genova", praia: "Praia · Capo Verde", noronha: "F. de Noronha", rio: "Rio de Janeiro", saopaulo: "São Paulo" },
     de: { days: "Tage", years: " Jahre seit der Überquerung", title: "Route der Jahú", ocean: "ATLANTISCHER OZEAN", equator: "ÄQUATOR",
           genova: "Genua", praia: "Praia · Kap Verde", noronha: "F. de Noronha", rio: "Rio de Janeiro", saopaulo: "São Paulo" }
   };
