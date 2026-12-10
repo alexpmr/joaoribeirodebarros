@@ -8,4 +8,5 @@ return [
     'cor'         => '#e3b23c',                      // cor de destaque (--gold do css/style.css)
     'cor_borda'   => '#c08f3e',                      // tom mais escuro (--brass do css/style.css)
     'cor_link'    => '#a8321e',                      // cor dos links (--red do css/style.css; contraste 6,7:1 sobre branco)
+    'icone'       => '/img/favicon.svg',               // ícone da aba do painel (caminho no site; '' = nenhum)
 ];
