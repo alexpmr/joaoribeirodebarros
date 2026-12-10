@@ -13,8 +13,10 @@ Publicado em **https://www.joaoribeirodebarros.com.br**
 - `img/` — favicon; as ilustrações do avião são SVG originais embutidos no HTML
 - `.htaccess` — configuração do servidor: HTTPS com `www`, página 404, cache e bloqueio da pasta `.git`
 - `404.html` — página de erro
+- `stats/` — painel público de estatísticas de acesso (PHP + SQLite); veja abaixo
+- `robots.txt` — só tira `/stats/` dos buscadores
 
-Site estático, sem build: basta abrir `index.html` no navegador.
+Site estático, sem build: basta abrir `index.html` no navegador (o `/stats/` é a única parte em PHP e precisa de servidor).
 
 ## Publicação (Hostinger)
 
@@ -30,6 +32,16 @@ Configuração no hPanel (**Sites → Gerenciar → Avançado → Git**, uma vez
 | Auto-deployment | ligado |
 
 O domínio `joaoribeirodebarros.com.br` precisa apontar para a Hostinger, e o SSL deve estar ativo no hPanel para o redirecionamento HTTPS funcionar.
+
+## Estatísticas de acesso (/stats/)
+
+Painel **público** (sem senha, só leitura) em https://www.joaoribeirodebarros.com.br/stats/ (PHP 8 + SQLite, sem cookies de rastreamento). É o mesmo pacote do site Mountain Bike Brasília; o que é próprio deste site fica em `stats/config.php`.
+
+- **Coleta**: `stats/beacon.js`, incluído antes de `</body>` em todas as páginas (as seis línguas e a `404.html`), envia para `stats/hit.php` cada página aberta (caminho, título, origem, tela, idioma) e, ao sair, o tempo que ela ficou visível. Robôs e navegadores automatizados são descartados. O nome do site é tirado do começo/fim do título; a página em português (e as em espanhol e italiano, que têm o mesmo título) aparece como "Página inicial".
+- **Painel**: visitantes, visitas, páginas vistas, rejeição, tempo na página, séries por período, mapa de calor, cidades, origens, aparelhos, navegadores e acessos recentes. A localização usa a base gratuita DB-IP City Lite (CC BY 4.0), baixada e atualizada sozinha.
+- **Onde ficam os dados**: em `../jrb-stats/`, ao lado do `public_html` (fora do site); se não der para criar, em `stats/dados/`, bloqueada por `.htaccess` e fora do Git. O IP é guardado sem o último número e nunca é exibido.
+- **Não contar os próprios acessos**: abra `/stats/`, vá em "Sobre estes dados" e clique em "Não contar os acessos deste navegador" (repita em cada navegador/aparelho).
+- **Teste local**: `php -S 127.0.0.1:8099 -t .` e abra http://127.0.0.1:8099/ (os dados de teste vão para `../jrb-stats/`; apague depois).
 
 ## Contato
 
