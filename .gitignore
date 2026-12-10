@@ -1,2 +1,4 @@
 # Capturas de tela de testes locais
 /*.png
+/stats/dados/*
+!/stats/dados/.htaccess
